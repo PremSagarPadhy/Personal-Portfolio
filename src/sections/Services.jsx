@@ -80,7 +80,7 @@ function Services() {
           ))}
         </div>
 
-        <div className="mt-20 text-center">
+        <div className="mt-20 mb-14 md:mb-24 text-center">
           <h3 className="text-2xl font-semibold mb-6">
             Have a project in mind?
           </h3>

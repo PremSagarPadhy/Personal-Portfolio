@@ -25,7 +25,7 @@ const NavBar = () => {
 
   return (
     <div
-      className={`hidden md:flex w-full flex-center fixed z-50 top-5 left-0 transition-all duration-500 ease-in-out
+      className={`hidden md:flex w-full items-center justify-center fixed z-50 top-5 left-0 transition-all duration-500 ease-in-out
       ${showNav ? "opacity-100 translate-y-0 pointer-events-auto" : "opacity-0 -translate-y-full pointer-events-none"}`}
     >
       <div

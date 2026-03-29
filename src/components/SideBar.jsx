@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useEffect } from "react";
 import { navItems } from "../constants";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
@@ -9,6 +10,13 @@ const SideBar = () => {
   const toggleSideBar = () => {
     setIsOpen(!isOpen);
   };
+
+  useEffect(() => {
+    document.body.style.overflow = isOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [isOpen]);
 
   useGSAP(() => {
     const tl = gsap.timeline();
@@ -42,13 +50,23 @@ const SideBar = () => {
 
   return (
     <div className="md:hidden block">
-      <div className="fixed z-[100] top-7 right-5" onClick={toggleSideBar}>
+      <button
+        type="button"
+        aria-label="Open menu"
+        className="fixed z-[100] top-[max(1.25rem,env(safe-area-inset-top))] right-5"
+        onClick={toggleSideBar}
+      >
         <img src="images/menu-icon.png" alt="menu" />
-      </div>
-      <div className="fixed z-[100] -translate-x-[100%] w-screen h-dvh side-bar-bg">
-        <div className="flex justify-end m-5" onClick={toggleSideBar}>
+      </button>
+      <div className="fixed z-[100] -translate-x-[100%] w-screen h-dvh side-bar-bg pt-[max(1rem,env(safe-area-inset-top))]">
+        <button
+          type="button"
+          aria-label="Close menu"
+          className="flex justify-end m-5 w-full"
+          onClick={toggleSideBar}
+        >
           <img src="images/x.png" alt="close" />
-        </div>
+        </button>
         <div className="mt-20 px-10">
           <div className="flex flex-col items-center gap-20">
             {navItems.map((item, index) => (
@@ -59,6 +77,7 @@ const SideBar = () => {
                 <a
                   className="gradient-title text-2xl font-bold"
                   href={item.href}
+                  onClick={() => setIsOpen(false)}
                 >
                   {item.name}
                 </a>
